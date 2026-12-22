@@ -6,34 +6,32 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "cong_cu"))
 try:
-    from kiem_css import BaiKiemCss, DanhSachPhong, MauGan, MoTa, ti_le_tuong_phan
+    from kiem_css import BaiKiemCss, BonPhia, DungDonVi, Vien
 except ImportError:
     sys.exit("Không thấy cong_cu/kiem_css.py và cong_cu/kiem_html.py. Giữ nguyên thư mục cong_cu nằm cạnh thư mục bài tập.")
 
-NEN = "#faf8f0"
 k = BaiKiemCss(__file__, "N1")
-k.bo_khung(tieu_de="Nhóm yoga Sen Sớm")
+k.bo_khung(tieu_de="Tiêm phòng thú cưng - Phòng khám Đuôi Ngắn")
 k.dong_the()
 k.long_nhau()
 k.khong_dung_s05()
-k.nhom("Chuyển CSS ra tệp ngoài")
 k.co_tep_css()
 k.lien_ket_css()
 k.khong_css_trong_trang()
 k.nhom("Tệp css/style.css")
-k.kiem_tep_css()
-k.mau_hex()
-k.nhom("Hiển thị giữ như trang cũ")
-k.quy_tac("body", {"font-family": DanhSachPhong("Verdana", "sans-serif", can_co_san=False), "line-height": "1.6",
-                   "color": "#333333", "background-color": NEN}, "Thân trang giữ phông, chiều cao dòng, màu chữ, màu nền cũ")
-k.quy_tac("h1", {"color": "#1b5e20"}, "Tiêu đề trang giữ màu cũ")
-k.quy_tac("h2", {"color": MauGan("rgb(39, 104, 71)", 1)},
-          "Tiêu đề mục giữ màu trình duyệt tính từ hsl(150, 45%, 28%) (mã HEX lệch 1 đơn vị mỗi kênh vẫn được)")
-k.quy_tac("strong", {"color": "#8b0000"}, "Giờ tập (strong) giữ màu cũ")
-k.quy_tac("blockquote", {"font-style": "italic", "background-color": "rgba(27, 94, 32, 0.08)"},
-          "Câu trích giữ chữ nghiêng và nền trong suốt cũ")
-k.nhom("Chân trang dễ đọc hơn")
-dat_tuong_phan = MoTa(lambda g: (ti_le_tuong_phan(g, NEN) or 0) >= 4.5,
-                      f"một màu đạt tỷ lệ tương phản từ 4,5 : 1 trên nền {NEN} (gray chỉ đạt 3,71 : 1)")
-k.quy_tac("footer", {"color": dat_tuong_phan, "text-align": "center"}, "Chân trang: căn giữa, màu chữ đạt tương phản từ 4,5 : 1")
+k.kiem_tep_css_s07()
+k.nhom("Trang không cuộn ngang")
+k.border_box_dau_tep()
+k.be_rong_co_dinh()
+k.quy_tac("main", {"width": DungDonVi("90%"), "margin": BonPhia("0 auto")}, "Nội dung chính rộng 90% phần tử cha, nằm giữa")
+k.quy_tac(".booking-box", {"width": DungDonVi("100%"), "padding": BonPhia("24px"), "border": Vien("2px solid #1b5e4a")},
+          "Khung đặt lịch giữ nguyên: rộng 100%, đệm 24px, viền 2px")
+k.nhom("Cỡ chữ theo cài đặt của người đọc")
+k.co_chu_rem()
+k.khong_quy_tac("html", "font-size", "Không đặt cỡ chữ cho thẻ html", "rem tính theo cỡ chữ của html; đặt cỡ cố định cho html thì chữ không lớn theo cài đặt.")
+k.quy_tac("body", {"font-size": DungDonVi("1rem")}, "Thân trang: 16 px là 1rem")
+k.quy_tac(".site-name", {"font-size": DungDonVi("1.375rem")}, "Tên phòng khám: 22 px là 1.375rem")
+k.quy_tac("h1", {"font-size": DungDonVi("1.875rem")}, "Tiêu đề trang: 30 px là 1.875rem")
+k.quy_tac("h2", {"font-size": DungDonVi("1.375rem")}, "Tiêu đề mục: 22 px là 1.375rem")
+k.quy_tac("footer", {"font-size": DungDonVi("0.875rem")}, "Chân trang: 14 px là 0.875rem")
 k.ket_luan()
