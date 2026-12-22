@@ -3,45 +3,37 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vé gửi xe tháng – Bãi xe sinh viên</title>
+    <title>Cơm hộp Nồi Đất - Thực đơn trưa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
   </head>
   <body>
-    <h1>Đăng ký vé gửi xe tháng</h1>
-    <p>Bãi xe sinh viên in vé theo phiếu này; phiếu sai thông tin thì không in được vé.</p>
-   
-       <form action="/ve-thang" method="post"> 
-<label for="ma-sinh-vien">Mã sinh viên </label>
-      <input type="text" placeholder="SV240117" id="ma-sinh-vien" name="ma_sinh_vien" required pattern="SV[0-9]{6}" >
-      <br>
-    <div><label for="so-dien-thoai">Số điện thoại</label></div>
-    <input type="tel" id="so-dien-thoai" name="so_dien_thoai" required pattern="0[0-9]{9}">
-    
-    <br>
-       <div>Loại xe :
-     <input type="radio" required name="loai_xe" id="loai-xe-dap" value="xe_dap">
-<label for="loai-xe-dap">Xe đạp</label>
-
-<input type="radio" required name="loai_xe" id="loai-xe-may" value="xe_may">
-<label for="loai-xe-may">Xe máy</label>
-       </div>
-         <div><label for="bien-so">Biển số (xe máy)</label>
-          <input type="text" id="bien-so" name="bien_so" maxlength="12">
-         </div>
-            <div><label for="so-thang">Số tháng </label>
-              <input type="number" id="so-thang" required name="so_thang" placeholder="1" min="1" max="6" value="1" > 
-            </div>
-             <div><label for="ngay-bat-dau">Ngày bắt đầu</label>
-              <input type="date" id="ngay-bat-dau" required name="ngay_bat_dau">
-                 <div>
-  <button type="submit">Gửi phiếu</button>
-  <button type="reset">Nhập lại</button>
-</div>
-              
-            </div>
-       </form>
-        </body>
-       
-       
-      
-  
+    <header>
+      <p class="site-name">Bếp cơm hộp Nồi Đất</p>
+    </header>
+    <main>
+      <h1>Thực đơn trưa thứ Hai</h1>
+      <p>Đặt trước 10 giờ, bếp giao tới văn phòng trong khu từ 11 giờ 30.</p>
+      <article class="dish-card">
+        <h2 class="dish-name">Cơm cá kho tộ</h2>
+        <p>Cá basa kho tiêu, canh bí nấu tôm, dưa leo.</p>
+        <p class="dish-price">45.000 đồng</p>
+      </article>
+      <article class="dish-card">
+        <h2 class="dish-name">Cơm gà xé phay</h2>
+        <p>Gà ta xé trộn hành răm, canh rau ngót, trứng luộc.</p>
+        <p class="dish-price">50.000 đồng</p>
+      </article>
+      <article class="dish-card">
+        <h2 class="dish-name">Cơm chay đậu sốt cà</h2>
+        <p>Đậu phụ sốt cà chua, nấm xào, canh cải.</p>
+        <p class="dish-price">40.000 đồng</p>
+      </article>
+    </main>
+    <footer>
+      <p>Bếp cơm hộp Nồi Đất, nhận đặt qua tin nhắn từ 7 giờ mỗi ngày làm việc.</p>
+    </footer>
+  </body>
 </html>

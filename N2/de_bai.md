@@ -1,10 +1,10 @@
-## N2. Phiếu đăng ký vé gửi xe tháng
+## N2. Thẻ món đúng số đo của bản thiết kế
 
 - Mức: Nâng cao (bắt buộc khi được giao)
 - Mức AI: AI-0
-- Kiến thức: GET và POST, kiểu ô, mẫu `pattern`, `min`, `max`, `maxlength`, `placeholder` (Lesson 01, 02)
+- Kiến thức: bốn lớp của hộp, `padding`, `margin` viết gọn, viền từng cạnh, `box-sizing`, căn giữa khối (Lesson 02); `rem` (Lesson 01)
 
-**Bối cảnh.** Bãi xe sinh viên in vé tháng theo phiếu trên trang. Tháng trước máy in ra vé mang mã "sv24117" (thiếu một chữ số, viết thường), vé 12 tháng dù bãi chỉ bán tối đa 6 tháng, và bạn đi xe đạp phải bịa biển số mới gửi được phiếu.
+**Bối cảnh.** Bếp cơm hộp Nồi Đất nhờ một bạn thiết kế vẽ thẻ món cho thực đơn trưa. Bản vẽ ghi số đo đến từng cạnh: thẻ rộng 320 px tính cả viền, vạch màu đất nung ở cạnh trái. Lần trước người dựng trang đặt đúng `width` mà thẻ vẫn rộng hơn bản vẽ, vạch trái thì mất; chị chủ bếp so từng thẻ với bản vẽ và trả về hai lần.
 
 **Giao diện mẫu.** Trang hoàn thành phải trông như ảnh dưới đây (thanh trên cùng của ảnh là tên tab). Ảnh để đối chiếu; yêu cầu chấm vẫn theo đề.
 
@@ -16,31 +16,30 @@
 
 ![Giao diện mẫu N2, 1280 px](mau/mau_1280.png)
 
-**Yêu cầu.** Dựng phiếu gửi tới `/ve-thang`; phiếu có mã sinh viên, số điện thoại nên không để lộ trên địa chỉ. Mỗi ô có nhãn; tự chọn kiểu ô và ràng buộc để trình duyệt chặn đúng các trường hợp trên:
+**Yêu cầu.** Viết `css/style.css` để ba thẻ món đúng bản vẽ dưới (1rem = 16 px ở cỡ chữ mặc định). Không sửa HTML, không thêm lớp.
 
-| Nhãn | Tên trường | Quy tắc |
-|---|---|---|
-| Mã sinh viên | `ma_sinh_vien` | Bắt buộc; chữ `SV` viết hoa rồi đúng 6 chữ số; trong ô hiện mờ ví dụ `SV240117` |
-| Số điện thoại | `so_dien_thoai` | Bắt buộc; 10 chữ số, bắt đầu bằng 0 |
-| Loại xe | `loai_xe` | Chọn một: `xe_dap` (Xe đạp), `xe_may` (Xe máy); bắt buộc |
-| Biển số (xe máy) | `bien_so` | Được để trống; tối đa 12 ký tự |
-| Số tháng | `so_thang` | Bắt buộc; từ 1 đến 6; mở phiếu đã sẵn 1 |
-| Ngày bắt đầu | `ngay_bat_dau` | Bắt buộc; chọn trên lịch |
+| Phần | Số đo của bản vẽ |
+|---|---|
+| Thẻ `.dish-card` | Rộng 320 px tính đến viền, nằm giữa phần tử cha, cách thẻ sau 24 px; đệm trên 16, phải 20, dưới 24, trái 20; viền 1 px liền `#d8cfc4`, riêng cạnh trái 6 px liền `#b4532a`; bo góc 10 px |
+| Tên món `.dish-name` | Lề trên 0, lề dưới 8 px |
+| Dòng giá `.dish-price` | Lề 0 |
 
-Có nút "Gửi phiếu" và "Nhập lại". Nhóm "Loại xe" được phép bọc trong `fieldset` có `legend` "Loại xe"; không bắt buộc.
+Số đo viết bằng `rem` (trừ viền và bo góc giữ `px`); `padding` viết gọn một dòng.
+
+Bề rộng 320 px là số đo cố định của bản vẽ (viết `20rem`), không dùng `max-width` (bài đọc Lesson 02 chỉ giới thiệu, bài tập buổi này chưa dùng). Vì vậy khi đổi Cỡ chữ của Chrome sang Lớn, `20rem` thành 400 px và thẻ rộng hơn khung 390 px của điện thoại: ở bài này đó là điều được chấp nhận, và yêu cầu "không cuộn ngang" chỉ xét ở Cỡ chữ Trung bình.
 
 Tệp phát: `N2.zip` (link sẽ gắn trên LMS).
 
-**Đầu vào.** `starter/index.html` (chỉ có tiêu đề và đoạn giới thiệu).
+**Đầu vào.** `starter/index.html`, `starter/css/style.css`.
 
-**Đầu ra.** Tệp `index.html`. Ví dụ kết quả:
+**Đầu ra.** `css/style.css` và `tra_loi.md` gồm bảng dưới, đo ở chế độ thiết bị 390 px (hình hộp ở ngăn Computed), và hai câu: nếu bỏ quy tắc `box-sizing`, thẻ rộng bao nhiêu và vì sao; vì sao ở Cỡ chữ Lớn thẻ rộng hơn khung 390 px.
 
-| Dữ liệu | Kết quả |
+| Đo trên thẻ "Cơm cá kho tộ" | Số đo |
 |---|---|
-| `SV240117`, `0905111222`, Xe đạp, biển số trống, 3 tháng, ngày 01/12/2026 | Gửi đi; thân yêu cầu có `bien_so=` rỗng, `so_thang=3` (thanh địa chỉ không hiện; muốn tự nhìn, tạm đổi `post` thành `get`, gửi một lần, đọc thanh địa chỉ, rồi đổi lại `post`) |
-| Như trên nhưng mã `sv240117` | Bị chặn ở ô mã sinh viên |
-| Như trên nhưng 7 tháng | Bị chặn ở ô số tháng |
-
-**Câu hỏi thêm (không chấm).** Nếu quán muốn "chọn xe máy thì bắt buộc nhập biển số", HTML thuần có chặn được không? Quy tắc nào giữa hai ô trình duyệt không chặn được, và ai phải kiểm lại? Ghi câu trả lời ngắn, nêu khi lên lớp.
+| Bề rộng tính đến viền | 320 px |
+| Bề rộng vùng nội dung | ... |
+| Lề trái, lề phải | ... |
+| Chiều cao tính đến viền | ... |
+| Bề rộng thẻ tính đến viền khi Cỡ chữ Lớn (tải lại trang) | ... |
 
 **Tự kiểm.** Trong thư mục `N2`, chạy `python kiem_tra.py`.

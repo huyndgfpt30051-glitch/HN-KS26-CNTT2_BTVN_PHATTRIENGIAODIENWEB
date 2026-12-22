@@ -1,0 +1,58 @@
+* {
+   box-sizing: border-box; 
+  }
+body {
+  font-family: 'Work Sans', Arial, sans-serif;
+  line-height: 1.5;
+  color: #2e2a26;
+  background-color: #f6f1ea;
+}
+
+.site-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #8a3d1c;
+}
+
+h1 {
+  font-size: 1.75rem;
+  color: #8a3d1c;
+  margin: auto;
+  border-radius: 10px;
+  border-width: 1px;
+  border-radius: 10px; 
+  padding: 1rem;
+  width: 20rem;
+  border-radius: 10px;
+  border-width: 1px;
+  margin:0 0 0.5rem ;
+}
+
+.dish-card {
+  border-radius: 10px;
+  width: 20rem;
+  background-color: #ffffff;
+  border-width: 1px; 
+  width: 20rem;
+  padding: 1rem 1.25rem 1.5rem 1.25rem;
+  border-width: 1px 1px 1px 6px; 
+  margin: 0 auto 1.5rem auto;
+}
+
+.dish-name {
+  margin:0 0 0.5rem ;
+  font-size: 1.25rem;
+  color: #8a3d1c;
+}
+
+.dish-price {
+  margin: 0 0 0.5rem ;
+  font-weight: 700;
+  margin: 0;
+  color: #8a3d1c;
+}
+
+footer {
+  font-size: 0.875rem;
+  color: #5b534b;
+}
